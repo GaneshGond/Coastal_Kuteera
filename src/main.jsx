@@ -496,8 +496,10 @@ function Gallery() {
       </div>
 
       {showAllPhotos && (
-        <p className="gallery-count">All 18 room photos</p>
-      )}
+  <p className="gallery-count">
+    All {allRoomPhotos.length} room photos
+  </p>
+)}
 
       <div className="gallery-mosaic">
         {visiblePhotos.map(({ img, roomNumber, photoNumber }, index) => (
@@ -740,3 +742,27 @@ function Contact() {
   );
 }
 
+// MAIN APP
+function App() {
+  return (
+    <>
+      <Header />
+      <Hero />
+      <About />
+      <Rooms />
+      <Food />
+      <Culture />
+      <Gallery />
+      <Explore />
+      <Location />
+      <Contact />
+    </>
+  );
+}
+
+// RENDER APP
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
