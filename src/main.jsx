@@ -18,33 +18,12 @@ import {
   MessageCircle,
   Waves,
   Instagram,
-  Facebook,
   ExternalLink,
-  Sun,
   BedDouble,
 } from 'lucide-react';
+
 import { SITE, whatsappLink } from './config';
 import './styles.css';
-
-const photos = {
-  hero: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=90',
-  home: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=85',
-  room1: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85',
-  room2: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85',
-  food1: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=85',
-  food2: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=85',
-  food3: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=85',
-  coast: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85',
-  temple: 'https://images.unsplash.com/photo-1606293926075-69a00db01b60?auto=format&fit=crop&w=700&q=85',
-  culture: 'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=700&q=85',
-  fishing: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=85',
-  dance: 'https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=700&q=85',
-  beach1: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85',
-  beach2: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=85',
-  beach3: 'https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=85',
-  beach4: 'https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=800&q=85',
-  veranda: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85',
-};
 
 const nav = [
   ['Home', 'home'],
@@ -57,13 +36,10 @@ const nav = [
   ['Contact', 'contact'],
 ];
 
+// LOGO
 function Logo() {
   return (
-    <a
-      className="brand"
-      href="#home"
-      aria-label="Coastal Kuteera home"
-    >
+    <a className="brand" href="#home" aria-label="Coastal Kuteera home">
       <span className="brand-art">
         🌴<span>⌂</span>
       </span>
@@ -77,6 +53,7 @@ function Logo() {
   );
 }
 
+// HEADER
 function Header() {
   const [open, setOpen] = useState(false);
 
@@ -119,32 +96,30 @@ function Header() {
   );
 }
 
+// SECTION TITLE
 function SectionTitle({ eyebrow, title, sub }) {
   return (
     <div className="section-title">
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-
       <h2>{title}</h2>
-
       {sub && <p>{sub}</p>}
     </div>
   );
 }
 
+// HERO
 function Hero() {
   return (
     <section
-        id="home"
-        className="hero"
-        style={{ '--hero-image': "url('/be.png')" }}
-      >
+      id="home"
+      className="hero"
+      style={{ '--hero-image': "url('/be.png')" }}
+    >
       <div className="hero-shade" />
 
       <div className="hero-content">
         <p className="script">Welcome to</p>
-
         <h1>COASTAL KUTEERA</h1>
-
         <div className="hero-kannada">ಕೋಸ್ಟಲ್ ಕುಟೀರ</div>
 
         <div className="homestay-label">
@@ -189,11 +164,11 @@ function Hero() {
       <div className="hero-boat" aria-hidden="true">
         <img src="/BxCgacEVF6.svg" alt="" />
       </div>
-
     </section>
   );
 }
 
+// ABOUT
 function About() {
   return (
     <section id="about" className="about section-wrap">
@@ -238,8 +213,9 @@ function About() {
   );
 }
 
+// AMENITIES
 const amenityList = [
-   { Icon: BedDouble, label: 'Comfortable Rooms' },
+  { Icon: BedDouble, label: 'Comfortable Rooms' },
   { Icon: CarFront, label: 'Parking' },
   { Icon: CookingPot, label: 'Home-cooked Food' },
   { Icon: Trees, label: 'Outdoor Seating' },
@@ -247,40 +223,70 @@ const amenityList = [
   { Icon: Flower2, label: 'Friendly Hosts' },
 ];
 
+// ROOM PHOTO NAMES
+// All images must be inside public folder.
+
+const makeRoomPhotos = (roomNumber, count) =>
+  Array.from({ length: count }, (_, index) =>
+    `/r${roomNumber}_${index + 1}.jpeg`
+  );
+
+const roomPhotoGroups = {
+  1: makeRoomPhotos(1, 5),
+  2: makeRoomPhotos(2, 5),
+  3: makeRoomPhotos(3, 2),
+  4: makeRoomPhotos(4, 3),
+  5: makeRoomPhotos(5, 2),
+};
+
+// ROOMS
 function Rooms() {
-  const rooms = [
+  const [selectedRoomType, setSelectedRoomType] = useState(null);
+
+  const roomTypes = [
     {
       name: 'AC Rooms',
-      img: "/r1.jpg",
+      img: roomPhotoGroups[2][0],
       desc: 'Spacious & Comfortable Rooms',
-      features: [
-        'Attached Bathroom',
-        'Air Conditioning',
-      ],
+      features: ['Attached Bathroom', 'Air Conditioning'],
+      type: 'ac',
     },
     {
       name: 'Non-AC Rooms',
-      img: "/r2.jpg",
+      img: roomPhotoGroups[1][0],
       desc: 'Cozy & Clean Rooms',
-      features: [
-        'Attached Bathroom',
-        'Fan',
-      ],
+      features: ['Attached Bathroom', 'Fan'],
+      type: 'nonAc',
     },
   ];
+
+  const visibleRoomNumbers =
+    selectedRoomType === 'ac' ? [2, 3, 4] : [1, 5];
+
+  const selectedPhotos = visibleRoomNumbers.flatMap((roomNumber) =>
+    roomPhotoGroups[roomNumber].map((img, index) => ({
+      img,
+      roomNumber,
+      photoNumber: index + 1,
+    }))
+  );
 
   return (
     <section id="rooms" className="rooms section-wrap">
       <div className="rooms-main">
         <SectionTitle
           title="Our Rooms"
-          sub="Comfortable stays with a touch of coastal charm."
+          sub="Comfortable stays with a touch of coastal charm. Choose a room type to explore photos."
         />
 
         <div className="room-grid">
-          {rooms.map((room) => (
+          {roomTypes.map((room) => (
             <article className="room-card" key={room.name}>
-              <img src={room.img} alt={room.name} />
+              <img
+                className="no-rotate-image"
+                src={room.img}
+                alt={room.name}
+              />
 
               <div className="room-card-body">
                 <h3>{room.name}</h3>
@@ -299,21 +305,59 @@ function Rooms() {
                   ))}
                 </ul>
 
-                <a
-                  className="brush-btn"
-                  href={whatsappLink(
-                    `Hello, I would like to enquire about ${room.name} at Coastal Kuteera Homestay.`
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  className="brush-btn room-explore-btn"
+                  onClick={() => setSelectedRoomType(room.type)}
                 >
                   Explore {room.name}
                   <ArrowRight size={14} />
-                </a>
+                </button>
               </div>
             </article>
           ))}
         </div>
+
+        {selectedRoomType && (
+          <div className="room-photo-results" aria-live="polite">
+            <div className="room-results-heading">
+              <h3>
+                {selectedRoomType === 'ac'
+                  ? 'Explore AC Rooms'
+                  : 'Explore Non-AC Rooms'}
+              </h3>
+
+              <button
+                type="button"
+                className="gallery-close-btn"
+                onClick={() => setSelectedRoomType(null)}
+              >
+                Close <X size={16} />
+              </button>
+            </div>
+
+            <div className="gallery-mosaic room-gallery-mosaic">
+              {selectedPhotos.map(
+                ({ img, roomNumber, photoNumber }, index) => (
+                  <a
+                    className={`gallery-mosaic-item mosaic-item-${(index % 10) + 1}`}
+                    href={img}
+                    target="_blank"
+                    rel="noreferrer"
+                    key={img}
+                  >
+                    <img
+                      className="no-rotate-image"
+                      src={img}
+                      alt={`Room ${roomNumber} photo ${photoNumber}`}
+                      loading="lazy"
+                    />
+                  </a>
+                )
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="amenities">
@@ -332,13 +376,13 @@ function Rooms() {
   );
 }
 
+// FOOD
 function Food() {
   return (
     <section id="food" className="food-band">
       <div className="food-inner">
         <div className="food-heading">
           <h2>Coastal Foods</h2>
-
           <p>Fresh seafood, authentic flavours, local spices.</p>
 
           <div className="script food-script">
@@ -350,7 +394,6 @@ function Food() {
           </div>
         </div>
 
-       
         <div className="food-pics">
           <img
             className="food-large"
@@ -358,24 +401,12 @@ function Food() {
             alt="Fresh coastal seafood"
           />
 
-          <img
-            src="/f1.jpg"
-            alt="Traditional seafood dish"
-          />
-
-          <img
-            src="/f2.webp"
-            alt="Coastal cuisine"
-          />
+          <img src="/f1.jpg" alt="Traditional seafood dish" />
+          <img src="/f2.webp" alt="Coastal cuisine" />
         </div>
 
         <div className="food-coast">
-          <img
-              src="/fish.avif"
-              alt="Coastal cuisine"
-
-          />
-
+          <img src="/fish.avif" alt="Coastal cuisine" />
           <p>
             Seafood • Traditional Recipes • Local Flavours
           </p>
@@ -385,11 +416,12 @@ function Food() {
   );
 }
 
+// CULTURE
 const cultures = [
-  ["/c1.jpg"],
-  [ "/c2.jpg"],
-  [ "/c3.jpg"],
-  [ "/c4.jpg"],
+  ['/c1.jpg'],
+  ['/c2.jpg'],
+  ['/c3.jpg'],
+  ['/c4.jpg'],
 ];
 
 function Culture() {
@@ -402,9 +434,13 @@ function Culture() {
 
       <div className="culture-layout">
         <div className="culture-grid">
-          {cultures.map(([ img]) => (
-            <article className="image-card" key={name}>
-              <img src={img} alt={name} />
+          {cultures.map(([img], index) => (
+            <article className="image-card" key={img}>
+              <img
+                className="no-rotate-image"
+                src={img}
+                alt={`Uttara Kannada culture ${index + 1}`}
+              />
             </article>
           ))}
         </div>
@@ -425,14 +461,21 @@ function Culture() {
   );
 }
 
+// GALLERY
 function Gallery() {
-  const imgs = [
-    "/r1.jpg",
-    "/r2.jpg",
-    "/r3.jpg",
-    "/r5.jpg",
-    "/b1.jpg"  
-  ];
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
+
+  const allRoomPhotos = [1, 2, 3, 4, 5].flatMap((roomNumber) =>
+    roomPhotoGroups[roomNumber].map((img, index) => ({
+      img,
+      roomNumber,
+      photoNumber: index + 1,
+    }))
+  );
+
+  const visiblePhotos = showAllPhotos
+    ? allRoomPhotos
+    : allRoomPhotos.slice(0, 3);
 
   return (
     <section id="gallery" className="gallery section-wrap">
@@ -441,30 +484,35 @@ function Gallery() {
           <h2>Gallery</h2>
         </div>
 
-        <a
-          className="outline-btn"
-          href={whatsappLink(
-            'Hello, please share more photos of Coastal Kuteera Homestay.'
-          )}
-          target="_blank"
-          rel="noreferrer"
+        <button
+          type="button"
+          className="outline-btn gallery-more-btn"
+          onClick={() => setShowAllPhotos((current) => !current)}
+          aria-expanded={showAllPhotos}
         >
-          View More Photos
+          {showAllPhotos ? 'Show Less' : 'View More Photos'}
           <ArrowRight size={14} />
-        </a>
+        </button>
       </div>
 
-      <div className="gallery-strip">
-        {imgs.map((img, i) => (
+      {showAllPhotos && (
+        <p className="gallery-count">All 18 room photos</p>
+      )}
+
+      <div className="gallery-mosaic">
+        {visiblePhotos.map(({ img, roomNumber, photoNumber }, index) => (
           <a
+            className={`gallery-mosaic-item mosaic-item-${(index % 10) + 1}`}
             href={img}
             target="_blank"
             rel="noreferrer"
-            key={`${img}-${i}`}
+            key={img}
           >
             <img
+              className="no-rotate-image"
               src={img}
-              alt={`Coastal Kuteera gallery ${i + 1}`}
+              alt={`Room ${roomNumber} photo ${photoNumber}`}
+              loading="lazy"
             />
           </a>
         ))}
@@ -473,13 +521,15 @@ function Gallery() {
   );
 }
 
+// EXPLORE IMAGES
 const places = [
-  ["/e1.jpg"],
-  ["/e2.avif"],
-  [ "/e3.jpg"],
-  [ "/e4.jpg"],
+  ['/e1.jpg'],
+  ['/e2.avif'],
+  ['/e3.jpg'],
+  ['/e4.jpg'],
 ];
 
+// EXPLORE
 function Explore() {
   return (
     <section id="explore" className="explore section-wrap">
@@ -490,32 +540,38 @@ function Explore() {
 
       <div className="explore-layout">
         <div className="place-grid">
-          {places.map(([ img]) => (
+          {places.map(([img], index) => (
             <a
               className="place-card"
               href={SITE.mapUrl}
               target="_blank"
               rel="noreferrer"
-
+              key={img}
             >
-              <img src={img} />
+              <img
+                className="no-rotate-image"
+                src={img}
+                alt={`Explore Uttara Kannada place ${index + 1}`}
+                loading="lazy"
+              />
             </a>
           ))}
         </div>
 
         <aside className="side-note script">
-        “There’s more to discover…
-        <br />
-        I know the hidden gems,
-        <br />
-        come, let me show you.”
-        <b>⌂</b>
-      </aside>
+          “There’s more to discover…
+          <br />
+          I know the hidden gems,
+          <br />
+          come, let me show you.”
+          <b>⌂</b>
+        </aside>
       </div>
     </section>
   );
 }
 
+// LOCATION
 function Location() {
   return (
     <section
@@ -581,6 +637,7 @@ function Location() {
   );
 }
 
+// CONTACT AND FOOTER
 function Contact() {
   return (
     <>
@@ -643,8 +700,6 @@ function Contact() {
               >
                 <Instagram />
               </a>
-
-             
             </div>
           </div>
         </div>
@@ -664,9 +719,7 @@ function Contact() {
         </nav>
 
         <div className="footer-meta">
-          <span>
-            Privacy Policy&nbsp;
-          </span>
+          <span>Privacy Policy&nbsp;</span>
 
           <small>
             © 2026 Coastal Kuteera Homestay. All rights reserved.
@@ -687,29 +740,3 @@ function Contact() {
   );
 }
 
-function App() {
-  return (
-    <>
-      <Header />
-
-      <main>
-        <Hero />
-        <About />
-        <Rooms />
-        <Food />
-        <Culture />
-        <Gallery />
-        <Explore />
-        <Location />
-      </main>
-
-      <Contact />
-    </>
-  );
-}
-
-createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
